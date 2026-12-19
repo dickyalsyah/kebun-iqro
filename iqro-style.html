@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebun Iqro · Konsep iPad</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e6f1e9;color:#173f37;font:600 16px ui-rounded,"Avenir Next",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:3%}
+section{background:#fffbef;border-radius:30px;padding:4%;box-shadow:0 5px 0 #ceded3;margin-bottom:24px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1px}
+p{margin-top:4px;color:#48675e}
+small{font-weight:800;letter-spacing:2px;font-size:11px;color:#48675e}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0 6px}
+.book{position:relative;background:var(--cover);border-radius:10px 24px 24px 10px;box-shadow:inset 9px 0 #173f3710,0 5px #173f3728;text-align:center;padding:14px 6px 16px 12px}
+.book:before{content:"";position:absolute;left:14px;top:0;bottom:0;border-left:1px solid #173f3720}
+.animal{display:block;font:normal clamp(54px,8vw,92px)/1.2 "Apple Color Emoji","Noto Color Emoji",sans-serif;margin-bottom:4px}
+.book strong{font-size:clamp(18px,3vw,27px);display:block}
+.book span{font-size:14px}
+.pill{background:#e1f0e7;padding:0 18px;min-height:64px;display:inline-flex;align-items:center;border-radius:22px;gap:12px}
+.next{background:#116553;color:white}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:center;margin:24px 0}
+.row b{background:white;border:2px solid #eae6d9;border-radius:26px;font:normal clamp(100px,17vw,180px)/1.7 "Noto Naskh Arabic","Geeza Pro",serif;color:#172e32}
+.cue{text-align:center;margin-top:24px}
+@media(orientation:portrait),(max-width:560px){.shelf{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pill{padding:0 12px;font-size:14px}.shelf,.row{gap:12px}header{font-size:14px}}
+</style>
+<main>
+<section>
+<header><div><small>KEBUN IQRO</small><h1>Yuk, pilih buku!</h1></div><p>Mulai dari burung, ya.</p></header>
+<div class="shelf">
+<div class="book" style="--cover:#ffcfab"><span class="face"><i class="animal">🐦</i></span><strong>Iqro 1</strong><span>Burung</span></div>
+<div class="book" style="--cover:#c9e8bb"><i class="animal">🐰</i><strong>Iqro 2</strong><span>Kelinci</span></div>
+<div class="book" style="--cover:#bde8ef"><i class="animal">🐢</i><strong>Iqro 3</strong><span>Kura-kura</span></div>
+<div class="book" style="--cover:#ffdf8b"><i class="animal">🐘</i><strong>Iqro 4</strong><span>Gajah</span></div>
+<div class="book" style="--cover:#e3d3f8"><i class="animal">🐱</i><strong>Iqro 5</strong><span>Kucing</span></div>
+<div class="book" style="--cover:#ffc9c2"><i class="animal">🦒</i><strong>Iqro 6</strong><span>Jerapah</span></div>
+</div>
+</section>
+<section>
+<header><div class="pill">‹ &nbsp; Semua buku</div><div>🐦 &nbsp; Iqro 1 · Halaman 1</div></header>
+<p class="cue">Mulai dari kanan &nbsp; ←</p>
+<div class="row" lang="ar" dir="rtl"><b>اَ</b><b>بَ</b></div>
+<footer><small>CONTOH BACAAN</small><div class="pill next">Berikutnya &nbsp; →</div></footer>
+</section>
+</main>
+</html>

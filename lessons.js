@@ -1,0 +1,103 @@
+// Items are written in reading order. Keep joined letters and phrases together.
+const page = (title, ...items) => ({ title, items })
+const set = (title, text) => page(title, ...text.split(' '))
+const letters = [...'ابتثجحخدذرزسشصضطظعغفقكلمنهويء'].map(c => c + 'َ')
+const first = [
+  page('Mulai dari kanan', 'اَ', 'بَ'),
+  page('Giliranmu', 'بَ', 'اَ'),
+  page('Baca perlahan', 'بَ', 'بَ', 'اَ'),
+  page('Sekali lagi', 'اَ', 'بَ', 'اَ'),
+]
+for (let i = 2; i < letters.length; i++) {
+  const [a,b,c] = letters.slice(i-2,i+1)
+  first.push(page('Huruf baru', b,c), page('Baca bergantian', c,b,a,c))
+  if (i % 4 === 0) first.push(page('Ingat lagi', c,letters[i-4],b,letters[i-3],a,c))
+}
+first.push(
+  set('Perhatikan titik', 'تَ ثَ بَ نَ يَ تَ'),
+  set('Baca dengan teliti', 'جَ خَ حَ عَ غَ هَ'),
+  set('Bunyi yang berdekatan', 'سَ صَ تَ طَ ذَ ظَ'),
+  set('Ulangi bersama', 'دَ ضَ زَ رَ قَ كَ'),
+)
+
+const second = []
+for (const [a,b,c] of ['بتث','جحخ','سشص','ضطظ','عغف','قكل','منه','يبت']) {
+  second.push(page('Huruf bersambung', `${a}َ ${b}َ`, `${a}َ${b}َ`),
+    page('Awal, tengah, akhir', `${a}َ${b}َ${c}َ`,`${b}َ${c}َ${a}َ`,`${c}َ${a}َ${b}َ`))
+}
+second.push(
+  set('Perhatikan sambungan', 'دَرَسَ وَجَدَ زَرَعَ رَزَقَ'),
+  set('Tiga huruf', 'كَتَبَ فَتَحَ جَلَسَ نَزَلَ'),
+  set('Pendek dan panjang', 'بَ بَا تَ تَا'),
+  set('Panjang dua harakat', 'جَ جَا حَ حَا خَ خَا'),
+  set('Baca bergantian', 'سَا سَ شَ شَا صَا صَ'),
+  set('Perhatikan alif', 'قَالَ كَانَ بَاعَ زَادَ'),
+  set('Alif kecil', 'هَٰذَا هَٰهُنَا'),
+  set('Ulangi bersama', 'خَلَقَ كَانَ عَبَدَ قَالَ'),
+)
+
+const third = []
+for (const [name,mark,long] of [['Kasrah','ِ','يْ'],['Dammah','ُ','وْ']]) {
+  for (const pair of ['بت','جح','سش','عغ','قف','كل','من','هي']) {
+    const [a,b] = pair
+    third.push(page(name, a+'َ',a+mark,b+'َ',b+mark),
+      page(name+' panjang',a+mark,a+mark+long,b+mark,b+mark+long))
+  }
+  third.push(name === 'Kasrah'
+    ? set('Kasrah bersambung','عَلِمَ سَمِعَ شَرِبَ رَحِمَ')
+    : set('Dammah bersambung','كُتِبَ خُلِقَ جُعِلَ رُزِقَ'))
+}
+third.push(set('Tiga harakat','بَ بِ بُ تِ تُ تَ'),
+  set('Panjang dan pendek','قَالَ قِيْلَ يَقُوْلُ'),
+  set('Ulangi bersama','كَتَبَ كُتِبَ عَلِمَ يَزِيْدُ'))
+
+const fourth = [
+  set('Fathatain','بَ بًا تَ تًا'),set('Kasratain','بِ بٍ تِ تٍ'),
+  set('Dammatain','بُ بٌ تُ تٌ'),set('Tiga tanwin','بًا بٍ بٌ تٌ تٍ تًا'),
+  set('Tanwin dalam kata','كِتَابٌ كِتَابًا كِتَابٍ'),
+  set('Baca bergantian','عَلِيمٌ عَلِيمٍ عَلِيمًا'),
+  set('Ya sukun','بَيْ كَيْ لَيْ عَيْ'),set('Wau sukun','لَوْ يَوْ قَوْ خَوْ'),
+  set('Bunyi pendek','بَيْتٌ يَوْمٌ خَوْفٌ خَيْرٌ'),
+  set('Mim sukun','أَمْ هُمْ لَمْ كَمْ'), set('Nun sukun','مِنْ عَنْ أَنْ لَنْ'),
+  set('Lam sukun','قُلْ هَلْ بَلْ قَلْبٌ'), set('Ra sukun','مَرْيَمَ أَرْضٌ فِرْعَوْنَ'),
+  set('Sukun di tengah','يَسْمَعُ يَعْلَمُ يَفْتَحُ'),
+  set('Qalqalah · ق ط','يَقْدِرُ أَطْعَمَ يَقْرَأُ'),
+  set('Qalqalah · ب ج د','حَبْلٌ يَجْعَلُ يَدْخُلُ'),
+  set('Ulangi bersama','شَمْسٌ نَجْمٌ بَحْرٌ فَجْرٌ'),
+]
+const fifth = [
+  set('Tasydid','رَبَ رَبَّ مَرَ مَرَّ'),set('Tasydid dan harakat','رَبُّ رَبِّ رَبَّ'),
+  set('Tasydid di tengah','عَلَّمَ نَزَّلَ قَدَّرَ'),
+  set('Dengung nun','إِنَّ أَنَّ جَنَّةٌ'),set('Dengung mim','ثُمَّ أَمَّا أُمَّةٌ'),
+  set('Lam dibaca jelas','الْقَمَرُ الْبَيْتُ الْكِتَابُ'),
+  set('Alif lam qamariah','الْحَمْدُ الْعَالَمِينَ الْفَلَقِ'),
+  set('Alif lam syamsiah','الشَّمْسُ النَّاسُ الرَّحْمَٰنُ'),
+  set('Perhatikan tasydid','الدِّينِ الصَّمَدُ التِّينِ'),
+  page('Baca bersambung','وَالشَّمْسِ','وَالْقَمَرِ','وَاللَّيْلِ'),
+  page('Lafal Allah','بِسْمِ اللَّهِ','قَالَ اللَّهُ'),
+  page('Berhenti di akhir','رَبِّ الْعَالَمِينَ','مَالِكِ يَوْمِ الدِّينِ'),
+  set('Berhenti pada ta marbutah','رَحْمَةٌ جَنَّةٌ نِعْمَةٌ'),
+  set('Berhenti pada fathatain','عَلِيمًا حَكِيمًا رَحِيمًا'),
+  page('Ulangi bersama','الرَّحْمَٰنِ الرَّحِيمِ','إِيَّاكَ نَعْبُدُ'),
+]
+const sixth = [
+  page('Izhar · baca jelas','مَنْ آمَنَ','مِنْ هَادٍ'),
+  page('Izhar halqi','مِنْ عِلْمٍ','مِنْ خَيْرٍ'),
+  page('Tanwin dan izhar','سَمِيعٌ عَلِيمٌ','عَلِيمٌ حَكِيمٌ'),
+  page('Idgam dengan dengung','مَنْ يَعْمَلْ','مِنْ وَالٍ'),
+  page('Nun dan mim','مِنْ نِعْمَةٍ','مِنْ مَاءٍ'),
+  page('Idgam tanpa dengung','مِنْ رَبِّهِمْ','مِنْ لَدُنْهُ'),
+  page('Tanwin dan idgam','غَفُورٌ رَحِيمٌ','هُدًى لِلْمُتَّقِينَ'),
+  page('Iklab','مِنْ بَعْدِ','سَمِيعٌ بَصِيرٌ'),
+  page('Ikhfa','مِنْ قَبْلُ','مِنْ شَرِّ'),
+  page('Ikhfa dalam kata','أَنْتُمْ','يُنْفِقُونَ','أَنْزَلَ'),
+  page('Mim sukun','تَرْمِيهِمْ بِحِجَارَةٍ','لَكُمْ دِينُكُمْ'),
+  page('Mim bertemu mim','لَكُمْ مَا','عَلَيْهِمْ مُؤْصَدَةٌ'),
+  page('Mad dan hamzah','جَاءَ','السَّمَاءِ','سُوءَ'),
+  page('Mad pada dua kata','إِنَّا أَعْطَيْنَاكَ','بِمَا أُنْزِلَ'),
+  page('Al-Ikhlas · 1','قُلْ هُوَ اللَّهُ أَحَدٌ'),
+  page('Al-Ikhlas · 2','اللَّهُ الصَّمَدُ'),
+  page('Al-Ikhlas · 3','لَمْ يَلِدْ وَلَمْ يُولَدْ'),
+  page('Al-Ikhlas · 4','وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ'),
+]
+export const books = [first,second,third,fourth,fifth,sixth]

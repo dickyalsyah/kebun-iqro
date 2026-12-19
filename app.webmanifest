@@ -1,0 +1,11 @@
+{
+  "name":"Kebun Iqro",
+  "short_name":"Kebun Iqro",
+  "lang":"id",
+  "start_url":"./",
+  "display":"standalone",
+  "orientation":"landscape",
+  "theme_color":"#d9f2ee",
+  "background_color":"#d9f2ee",
+  "icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]
+}
