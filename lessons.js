@@ -101,3 +101,17 @@ const sixth = [
   page('Al-Ikhlas · 4','وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ'),
 ]
 export const books = [first,second,third,fourth,fifth,sixth]
+
+// Each entry starts a printed-style page at a zero-based exercise index.
+// Keep the original exercise indices so existing bookmarks still work.
+export const chapters = [
+  [[0,'Mulai dari kanan'],[11,'Huruf berharakat fathah'],[20,'Perhatikan titik'],
+    [29,'Baca bergantian'],[38,'Bunyi yang berdekatan'],[47,'Huruf berikutnya'],
+    [56,'Latihan bersama'],[65,'Ulangi bersama']],
+  [[0,'Huruf bersambung'],[8,'Awal, tengah, akhir'],[16,'Pendek dan panjang']],
+  [[0,'Kasrah'],[8,'Kasrah panjang dan pendek'],[17,'Dammah'],
+    [25,'Dammah panjang dan pendek'],[34,'Tiga harakat']],
+  [[0,'Tanwin'],[6,'Sukun'],[13,'Sukun dan qalqalah']],
+  [[0,'Tasydid dan dengung'],[5,'Alif lam'],[10,'Membaca dan berhenti']],
+  [[0,'Izhar dan idgam'],[7,'Iklab, ikhfa, dan mad'],[14,'Surah Al-Ikhlas']],
+]

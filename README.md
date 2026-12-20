@@ -1,6 +1,6 @@
 # Kebun Iqro
 
-Landscape-first iPad web reader in Bahasa Indonesia. The six books contain 180 original draft practice pages, not facsimiles of the published books. A teacher still needs to verify the Arabic, examples and sequence before use with a child.
+Landscape-first iPad web reader in Bahasa Indonesia. The six books group 180 original draft exercises into 25 scrollable pages, not facsimiles of the published books. A teacher still needs to verify the Arabic, examples and sequence before use with a child.
 
 ## Try it
 
@@ -10,7 +10,7 @@ From this directory run `python3 -m http.server 8080` and open `http://localhost
 
 Serve the app files from a static HTTPS host. Open that URL in Safari, use Share → Add to Home Screen, then launch the Home Screen app once while online to cache the books. Reopen in airplane mode to check. A plain HTTP LAN preview cannot register the offline worker. Landscape is preferred; rotate the device if iPadOS does not honor the orientation preference.
 
-Choose a cover to open the last page for that book. Tap **Hal.** to pick a page. The bookmark stays on this device and can be lost if site data is cleared. No microphone, login or analytics.
+Choose a cover to resume reading. Scroll down through the entire book or tap **Hal.** to jump to a page. Tap a letter to turn it and its marks red, tap another to move the highlight, or tap it again to clear. The reading position stays on this device and can be lost if site data is cleared. No microphone, login or analytics.
 
 ## Maintain
 
