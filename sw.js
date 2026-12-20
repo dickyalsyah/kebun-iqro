@@ -1,4 +1,4 @@
-const cacheName = 'kebun-iqro-v2'
+const cacheName = 'kebun-iqro-v3'
 const files = ['./','index.html','style.css','app.js','animals.js','lessons.js',
   'app.webmanifest','icon.svg','icon.png','naskh.ttf','nunito.ttf']
 self.addEventListener('install', event=>{

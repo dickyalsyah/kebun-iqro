@@ -1,23 +1,34 @@
 // Items are written in reading order. Keep joined letters and phrases together.
 const page = (title, ...items) => ({ title, items })
 const set = (title, text) => page(title, ...text.split(' '))
-const letters = [...'ابتثجحخدذرزسشصضطظعغفقكلمنهويء'].map(c => c + 'َ')
-const first = [
-  page('Mulai dari kanan', 'اَ', 'بَ'),
-  page('Giliranmu', 'بَ', 'اَ'),
-  page('Baca perlahan', 'بَ', 'بَ', 'اَ'),
-  page('Sekali lagi', 'اَ', 'بَ', 'اَ'),
-]
-for (let i = 2; i < letters.length; i++) {
-  const [a,b,c] = letters.slice(i-2,i+1)
-  first.push(page('Huruf baru', b,c), page('Baca bergantian', c,b,a,c))
-  if (i % 4 === 0) first.push(page('Ingat lagi', c,letters[i-4],b,letters[i-3],a,c))
+// The first sheet follows the supplied print sample, in right-to-left order.
+// Each later sheet introduces a pair and mixes in earlier sounds.
+const first = []
+const firstChapters = []
+const letters = [...'أبتثجحخدذرزسشصضطظعغفقكلمنهويء'].map(c => c + 'َ')
+for (let i = 0; i < letters.length; i+=2) {
+  const a = letters[i], b = letters[i+1] ?? letters[0]
+  const c = letters[i-2] ?? a, d = letters[i-1] ?? b
+  firstChapters.push([first.length,`${a}  ${b}`])
+  first.push(
+    page('Contoh',a,b),
+    page('Baca dari kanan',b,a,b,a,b,a),
+    page('Baca perlahan',b,a,c,c,a,b),
+    page('Baca bergantian',b,d,a,a,d,b),
+    page('Ingat lagi',d,a,b,c,b,a),
+    page('Ulangi',a,c,a,b,d,b),
+    page('Baca berpasangan',a,b,c,d,a,b),
+  )
 }
+firstChapters.push([first.length,'Ulangi bersama'])
 first.push(
-  set('Perhatikan titik', 'تَ ثَ بَ نَ يَ تَ'),
-  set('Baca dengan teliti', 'جَ خَ حَ عَ غَ هَ'),
-  set('Bunyi yang berdekatan', 'سَ صَ تَ طَ ذَ ظَ'),
-  set('Ulangi bersama', 'دَ ضَ زَ رَ قَ كَ'),
+  set('Contoh','بَ تَ'),
+  set('Perhatikan titik','تَ ثَ بَ نَ يَ تَ'),
+  set('Baca dengan teliti','جَ خَ حَ عَ غَ هَ'),
+  set('Bunyi yang berdekatan','سَ صَ تَ طَ ذَ ظَ'),
+  set('Ulangi bersama','دَ ضَ زَ رَ قَ كَ'),
+  set('Baca bergantian','شَ مَ فَ لَ وَ ءَ'),
+  set('Baca berpasangan','بَ تَ حَ خَ عَ غَ'),
 )
 
 const second = []
@@ -103,11 +114,8 @@ const sixth = [
 export const books = [first,second,third,fourth,fifth,sixth]
 
 // Each entry starts a printed-style page at a zero-based exercise index.
-// Keep the original exercise indices so existing bookmarks still work.
 export const chapters = [
-  [[0,'Mulai dari kanan'],[11,'Huruf berharakat fathah'],[20,'Perhatikan titik'],
-    [29,'Baca bergantian'],[38,'Bunyi yang berdekatan'],[47,'Huruf berikutnya'],
-    [56,'Latihan bersama'],[65,'Ulangi bersama']],
+  firstChapters,
   [[0,'Huruf bersambung'],[8,'Awal, tengah, akhir'],[16,'Pendek dan panjang']],
   [[0,'Kasrah'],[8,'Kasrah panjang dan pendek'],[17,'Dammah'],
     [25,'Dammah panjang dan pendek'],[34,'Tiga harakat']],
